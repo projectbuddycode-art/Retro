@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 export type VideoPriority = "critical" | "near" | "auto" | "lazy";
 
-interface LazyVideoProps extends Omit<React.VideoHTMLAttributes<HTMLVideoElement>, "src"> {
+interface LazyVideoProps extends Omit<React.VideoHTMLAttributes<HTMLVideoElement>, "src" | "controls" | "onClick" | "onDoubleClick" | "onContextMenu"> {
   src?: string;
   webmSrc?: string;
   mp4Src?: string;
@@ -169,13 +169,17 @@ export const LazyVideo: React.FC<LazyVideoProps> = ({
           muted
           loop
           playsInline
+          controls={false}
+          disablePictureInPicture
+          disableRemotePlayback
+          controlsList="nodownload noplaybackrate noremoteplayback"
           autoPlay={!prefersReducedMotion && !isSlowNetwork}
           preload={priority === "critical" ? "auto" : isSlowNetwork ? "metadata" : "none"}
           onLoadedData={() => setIsLoaded(true)}
           onCanPlay={() => setIsLoaded(true)}
           onPlaying={() => setIsLoaded(true)}
           className={cn(
-            "w-full h-full transition-opacity duration-700 ease-out",
+            "w-full h-full pointer-events-none select-none transition-opacity duration-700 ease-out",
             fitClass,
             isLoaded ? "opacity-100" : "opacity-0"
           )}
